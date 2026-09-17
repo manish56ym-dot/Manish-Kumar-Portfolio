@@ -1,54 +1,416 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manish Kumar - Portfolio</title>
-    <link rel="stylesheet" href="index.css">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Manish Kumar - Data Science portfolio showcasing analytics, machine learning, Python, statistics, projects and education." />
+  <meta name="theme-color" content="#060b16" />
+  <title>Manish Kumar | Data Science Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-    <div class="container">
-        <div class="sidebar sidebarGo">
-            <nav>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="About.html">About</a></li>
-                    <li><a href="education.html">Education</a></li>
-                    <li><a href="skills.html">Skills</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="page-grid" aria-hidden="true"></div>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#home" aria-label="Manish Kumar home">
+      <span class="brand-mark">MK</span>
+      <span class="brand-copy">
+        <strong>Manish Kumar</strong>
+        <small>Data Science Portfolio</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="navMenu" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <!-- Draft Experience nav item: change SHOW_EXPERIENCE to true in script.js when ready -->
+      <a href="#experience" data-experience-toggle hidden>Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a href="#message-box">Message</a>
+    </nav>
+
+    <a class="header-cta" href="mailto:manish.56ym@gmail.com">
+      <span class="status-dot"></span> Let's Talk
+    </a>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="pulse"></span> Open to data science opportunities</div>
+
+        <p class="intro">Hello, I'm</p>
+        <h1>Manish <span>Kumar</span></h1>
+
+        <div class="role-line" aria-label="Professional focus">
+          <span class="terminal-prefix">&gt;</span>
+          <span id="typeText">Data Scientist</span><span class="type-caret">_</span>
         </div>
 
-        <div class="main-content">
-            <div class="hamburger">
-                <img class="ham" src="ham.png" alt="" width="23px">
-                <img class="cross" src="cross.png" alt="" width="23px">
-            </div>
-            <div class="info-container">
-                <div class="devInfo">
-                    <div class="hello">Hi I am</div>
-                    <div class="name">Manish Kumar</div>
-                    <div class="about">Developer, Designer, and Problem Solver</div>
-                    <div class="moreabout">I am a Web Developer & Data Scientist. I love to create unique website and
-                        I am curious about new Technology.
-                    </div>
-                    <div class="buttons">
-                        <a href="Resume.pdf"><button>Download CV</button></a>
-                        <a href="contact.html"><button>Contact Me</button></a>
-                    </div>
-                </div>
-                <div class="devPic"><img src="devPic.png" alt="Manish"> </div>
+        <p class="hero-text">
+          I turn complex datasets into clear stories, useful insights and predictive solutions using
+          <strong>Python, statistics and machine learning.</strong>
+        </p>
 
-            </div>
-
+        <div class="hero-actions">
+          <a class="btn btn-primary magnetic" href="#projects">Explore My Work <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary magnetic" href="mailto:manish.56ym@gmail.com">Email Me <span aria-hidden="true">→</span></a>
         </div>
+
+        <div class="hero-proof" aria-label="Core strengths">
+          <div class="proof-item"><span>01</span><strong>Analyze</strong><small>Find the signal</small></div>
+          <div class="proof-item"><span>02</span><strong>Model</strong><small>Build predictions</small></div>
+          <div class="proof-item"><span>03</span><strong>Explain</strong><small>Share the insight</small></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal delay-1" id="heroVisual">
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <div class="portrait-shell tilt-card">
+          <div class="photo-accent photo-accent-a"></div>
+          <div class="photo-accent photo-accent-b"></div>
+
+          <div class="portrait-frame">
+            <img src="assets/manish-profile.png" alt="Portrait of Manish Kumar" />
+            <div class="portrait-overlay"></div>
+            <div class="portrait-caption">
+              <span class="online-dot"></span>
+              <div><strong>Manish Kumar</strong><small>Data Science • ML • Analytics</small></div>
+            </div>
+          </div>
+
+          <div class="float-card card-python">
+            <span class="float-icon">Py</span>
+            <div><small>Core language</small><strong>Python</strong></div>
+          </div>
+
+          <div class="float-card card-workflow">
+            <div class="mini-chart" aria-hidden="true">
+              <i style="--h:36%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:72%"></i><i style="--h:88%"></i>
+            </div>
+            <div><small>Workflow</small><strong>EDA → ML</strong></div>
+          </div>
+
+          <div class="float-card card-code">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <code>model.fit(X, y)</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tech-strip" aria-label="Data science technologies">
+      <div class="tech-track">
+        <span>Python</span><b>•</b><span>Pandas</span><b>•</b><span>NumPy</span><b>•</b><span>Scikit-learn</span><b>•</b><span>Statistics</span><b>•</b><span>EDA</span><b>•</b><span>Matplotlib</span><b>•</b><span>Machine Learning</span><b>•</b>
+        <span>Python</span><b>•</b><span>Pandas</span><b>•</b><span>NumPy</span><b>•</b><span>Scikit-learn</span><b>•</b><span>Statistics</span><b>•</b><span>EDA</span><b>•</b><span>Matplotlib</span><b>•</b><span>Machine Learning</span><b>•</b>
+      </div>
     </div>
-    <script src="index.js"></script>
-</body>
 
+    <section class="section about" id="about">
+      <div class="section-heading reveal">
+        <div class="section-label"><span>01</span> About</div>
+        <h2>I like turning messy data into <em>useful decisions.</em></h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="lead">
+            I am a Data Science student focused on practical analysis, statistical thinking and machine learning.
+          </p>
+          <p>
+            I enjoy the complete data journey — cleaning and understanding raw datasets, exploring patterns,
+            building models, evaluating results and presenting findings in a way that people can actually use.
+          </p>
+          <p>
+            My current academic foundation comes from the <strong>BS in Data Science and Applications at IIT Madras</strong>,
+            with a growing focus on analytical problem-solving and real-world machine learning projects.
+          </p>
+        </div>
+
+        <div class="data-pipeline reveal delay-1">
+          <div class="pipeline-head">
+            <div><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></div>
+            <small>my_data_workflow.py</small>
+          </div>
+          <div class="pipeline-body">
+            <div class="pipe-row"><span class="pipe-no">01</span><div><strong>Collect &amp; Clean</strong><small>Prepare reliable data for analysis</small></div><span class="pipe-status">READY</span></div>
+            <div class="pipe-line"></div>
+            <div class="pipe-row"><span class="pipe-no">02</span><div><strong>Explore &amp; Visualize</strong><small>Discover patterns, trends and relationships</small></div><span class="pipe-status">EDA</span></div>
+            <div class="pipe-line"></div>
+            <div class="pipe-row"><span class="pipe-no">03</span><div><strong>Build &amp; Evaluate</strong><small>Train models and test performance</small></div><span class="pipe-status">ML</span></div>
+            <div class="pipe-line"></div>
+            <div class="pipe-row"><span class="pipe-no">04</span><div><strong>Communicate</strong><small>Turn outputs into clear business insight</small></div><span class="pipe-status">INSIGHT</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills">
+      <div class="section-heading reveal">
+        <div class="section-label"><span>02</span> Skills</div>
+        <h2>My focused <em>data toolkit.</em></h2>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-card reveal tilt-card">
+          <div class="skill-top"><span class="skill-index">01</span><span class="skill-symbol">{ }</span></div>
+          <h3>Programming &amp; Data</h3>
+          <p>Writing clean analysis workflows and manipulating structured datasets.</p>
+          <div class="tag-list"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Jupyter</span></div>
+        </article>
+
+        <article class="skill-card reveal delay-1 tilt-card">
+          <div class="skill-top"><span class="skill-index">02</span><span class="skill-symbol">Σ</span></div>
+          <h3>Statistics &amp; EDA</h3>
+          <p>Understanding distributions, relationships, trends and evidence in data.</p>
+          <div class="tag-list"><span>EDA</span><span>Statistics</span><span>Data Cleaning</span><span>Feature Analysis</span></div>
+        </article>
+
+        <article class="skill-card reveal delay-2 tilt-card">
+          <div class="skill-top"><span class="skill-index">03</span><span class="skill-symbol">ML</span></div>
+          <h3>Machine Learning</h3>
+          <p>Building, comparing and evaluating predictive models with practical metrics.</p>
+          <div class="tag-list"><span>Scikit-learn</span><span>Regression</span><span>Classification</span><span>Model Evaluation</span></div>
+        </article>
+
+        <article class="skill-card reveal delay-3 tilt-card">
+          <div class="skill-top"><span class="skill-index">04</span><span class="skill-symbol">▥</span></div>
+          <h3>Visualization</h3>
+          <p>Communicating patterns and results through clear, decision-focused visuals.</p>
+          <div class="tag-list"><span>Matplotlib</span><span>Seaborn</span><span>Charts</span><span>Data Storytelling</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="section-heading reveal">
+        <div class="section-label"><span>03</span> Projects</div>
+        <h2>Selected <em>data work.</em></h2>
+      </div>
+
+      <div class="project-list">
+        <article class="project-card featured-project reveal">
+          <div class="project-copy">
+            <div class="project-topline"><span>Featured project</span><span>Data Analysis</span></div>
+            <h3>ABG Motors Analysis</h3>
+            <p>
+              A Python-based data analysis project focused on cleaning business data, exploring meaningful patterns
+              and translating the findings into clearer decision support.
+            </p>
+            <div class="project-stack"><span>Python</span><span>Pandas</span><span>NumPy</span><span>EDA</span></div>
+            <a class="project-link" href="#contact">Ask me about this project <span>↗</span></a>
+          </div>
+
+          <div class="dashboard-mock" aria-label="Decorative analytics dashboard preview">
+            <div class="dash-top">
+              <div><span></span><span></span><span></span></div>
+              <small>analysis_dashboard.ipynb</small>
+            </div>
+            <div class="dash-grid">
+              <div class="dash-stat"><small>DATA</small><strong>Cleaned</strong><span class="tiny-up">↗</span></div>
+              <div class="dash-stat"><small>STAGE</small><strong>EDA</strong><span class="tiny-up">●</span></div>
+              <div class="dash-chart">
+                <div class="axis-line"></div>
+                <svg viewBox="0 0 300 120" role="img" aria-label="Decorative line chart">
+                  <defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67f5bf" stop-opacity=".25"/><stop offset="100%" stop-color="#67f5bf" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0 100 C35 95, 45 70, 78 75 S125 95, 150 58 S205 38, 230 52 S270 30, 300 20 L300 120 L0 120 Z" fill="url(#areaGrad)"/>
+                  <path d="M0 100 C35 95, 45 70, 78 75 S125 95, 150 58 S205 38, 230 52 S270 30, 300 20" fill="none" stroke="#67f5bf" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="dash-bars"><i style="--v:35%"></i><i style="--v:52%"></i><i style="--v:46%"></i><i style="--v:70%"></i><i style="--v:88%"></i><i style="--v:65%"></i></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card project-next reveal delay-1">
+          <div class="project-number">NEXT / 02</div>
+          <div class="project-copy">
+            <div class="project-topline"><span>Machine Learning</span><span>In progress</span></div>
+            <h3>Next ML Case Study</h3>
+            <p>
+              This space is ready for an end-to-end machine learning project with a clear problem statement,
+              preprocessing, model comparison, evaluation and final insight.
+            </p>
+            <div class="project-stack"><span>Python</span><span>Scikit-learn</span><span>Modeling</span><span>Evaluation</span></div>
+          </div>
+          <div class="next-visual" aria-hidden="true"><span>+</span><small>new case study</small></div>
+        </article>
+      </div>
+    </section>
+
+
+
+    <!--
+      DRAFT EXPERIENCE SECTION
+      This section is fully styled and intentionally hidden for now.
+      When your real experience details are ready, edit the sample content below
+      and change SHOW_EXPERIENCE to true in script.js.
+    -->
+    <section class="section experience" id="experience" data-experience-toggle hidden>
+      <div class="section-heading reveal">
+        <div class="section-label"><span>04</span> Experience</div>
+        <h2>Where I applied <em>data in practice.</em></h2>
+      </div>
+
+      <div class="experience-timeline">
+        <article class="experience-card reveal tilt-card">
+          <div class="experience-rail" aria-hidden="true">
+            <span class="experience-dot"></span>
+          </div>
+
+          <div class="experience-main">
+            <div class="experience-meta">
+              <span class="experience-type">Sample entry</span>
+              <span class="experience-date">Month 2026 — Month 2026</span>
+            </div>
+
+            <h3>Data Science Intern</h3>
+            <p class="experience-company">Sample Company / Organization · Location</p>
+
+            <ul class="experience-points">
+              <li>Cleaned, transformed and explored structured datasets using Python, Pandas and NumPy.</li>
+              <li>Performed exploratory data analysis to identify patterns, trends, anomalies and useful business signals.</li>
+              <li>Built and evaluated machine-learning models using appropriate validation metrics and documented the results.</li>
+              <li>Created clear visual summaries and communicated findings to support data-informed decision-making.</li>
+            </ul>
+
+            <div class="experience-stack" aria-label="Sample technologies">
+              <span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>EDA</span><span>Data Visualization</span>
+            </div>
+          </div>
+
+          <div class="experience-side">
+            <small>Impact placeholder</small>
+            <strong>Add a measurable result here</strong>
+            <p>Example: improved model accuracy, reduced analysis time, automated a report, or analyzed a specific dataset size.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section education" id="education">
+      <div class="section-heading reveal">
+        <div class="section-label"><span id="educationNumber">04</span> Education</div>
+        <h2>Academic <em>foundation.</em></h2>
+      </div>
+
+      <div class="education-card reveal tilt-card">
+        <div class="edu-badge">IITM</div>
+        <div class="edu-copy">
+          <span class="edu-kicker">Data Science</span>
+          <h3>BS in Data Science and Applications</h3>
+          <p>Indian Institute of Technology Madras (IIT Madras)</p>
+          <div class="timeline-tags"><span>Programming</span><span>Statistics</span><span>Machine Learning</span><span>Data Analysis</span></div>
+        </div>
+        <div class="edu-side"><small>Learning focus</small><strong>Data → Insight → Impact</strong></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-heading reveal">
+        <div class="section-label"><span id="contactNumber">05</span> Contact</div>
+        <h2>Let’s <em>connect.</em></h2>
+      </div>
+
+      <div class="contact-network reveal">
+        <div class="contact-intro">
+          <span class="contact-kicker">Direct contact</span>
+          <h3>Data science, analytics, internships or collaboration.</h3>
+          <p>I’m happy to connect about data-focused work, learning opportunities, projects and professional collaborations.</p>
+        </div>
+
+        <div class="contact-methods">
+          <a class="contact-method" href="mailto:manish.56ym@gmail.com">
+            <span class="contact-method-icon">@</span>
+            <span><small>Email</small><strong>manish.56ym@gmail.com</strong></span>
+            <b>↗</b>
+          </a>
+
+          <a class="contact-method" href="https://www.linkedin.com/in/manish-kumar-6b6494358" target="_blank" rel="noopener noreferrer">
+            <span class="contact-method-icon">in</span>
+            <span><small>LinkedIn</small><strong>Manish Kumar</strong></span>
+            <b>↗</b>
+          </a>
+
+          <a class="contact-method" href="https://www.instagram.com/manish_kr73/" target="_blank" rel="noopener noreferrer">
+            <span class="contact-method-icon">ig</span>
+            <span><small>Instagram</small><strong>@manish_kr73</strong></span>
+            <b>↗</b>
+          </a>
+
+          <a class="contact-method" id="phoneContact" href="#" hidden>
+            <span class="contact-method-icon">☎</span>
+            <span><small>Mobile</small><strong id="phoneValue"></strong></span>
+            <b>↗</b>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section message-box" id="message-box">
+      <div class="section-heading reveal">
+        <div class="section-label"><span id="messageNumber">06</span> Message Box</div>
+        <h2>Share <em>anything.</em></h2>
+      </div>
+
+      <div class="message-shell reveal">
+        <div class="message-copy">
+          <span class="contact-kicker">Open message box</span>
+          <h3>Leave a note, idea, opportunity, feedback or just say hello.</h3>
+          <p>Your message is sent privately to my portfolio inbox. It is not displayed publicly on the website.</p>
+
+          <div class="message-feature-list" aria-label="Message box features">
+            <span><b>01</b> Name is optional</span>
+            <span><b>02</b> Email is optional</span>
+            <span><b>03</b> Message is required</span>
+          </div>
+        </div>
+
+        <form class="contact-form message-form" id="messageForm" novalidate>
+          <div class="form-head"><span></span><span></span><span></span><small>portfolio_inbox.send()</small></div>
+
+          <div class="form-two-col">
+            <label><span>01 / Name <em>optional</em></span><input type="text" id="messageName" name="name" maxlength="80" placeholder="Your name" autocomplete="name" /></label>
+            <label><span>02 / Email <em>optional</em></span><input type="email" id="messageEmail" name="email" maxlength="160" placeholder="you@example.com" autocomplete="email" /></label>
+          </div>
+
+          <label><span>03 / Subject <em>optional</em></span><input type="text" id="messageSubject" name="subject" maxlength="120" placeholder="Opportunity, feedback, project, hello..." /></label>
+          <label><span>04 / Message</span><textarea id="messageText" name="message" rows="6" minlength="3" maxlength="3000" placeholder="Write anything you would like to share..." required></textarea></label>
+
+          <div class="honeypot" aria-hidden="true">
+            <label>Website<input type="text" id="messageWebsite" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <div class="form-submit-row">
+            <button class="btn btn-primary magnetic" id="messageSubmit" type="submit">Send to My Inbox <span>→</span></button>
+            <span class="form-status" id="messageStatus" role="status" aria-live="polite"></span>
+          </div>
+          <small class="form-note">Protected with validation and rate limiting on the backend.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand"><span class="brand-mark small">MK</span><div><strong>Manish Kumar</strong><small>Data Science Portfolio</small></div></div>
+    <p>© <span id="year"></span> Manish Kumar. Built around data, learning and impact.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="site-config.js"></script>
+  <script src="script.js"></script>
+</body>
 </html>
