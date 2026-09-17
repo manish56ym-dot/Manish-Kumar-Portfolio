@@ -9,11 +9,13 @@ if (SHOW_EXPERIENCE) {
   experienceElements.forEach(element => element.removeAttribute('hidden'));
 
   const educationNumber = document.getElementById('educationNumber');
+  const certificationNumber = document.getElementById('certificationNumber');
   const contactNumber = document.getElementById('contactNumber');
   const messageNumber = document.getElementById('messageNumber');
   if (educationNumber) educationNumber.textContent = '05';
-  if (contactNumber) contactNumber.textContent = '06';
-  if (messageNumber) messageNumber.textContent = '07';
+  if (certificationNumber) certificationNumber.textContent = '06';
+  if (contactNumber) contactNumber.textContent = '07';
+  if (messageNumber) messageNumber.textContent = '08';
 }
 
 // Phone stays invisible until you add it in site-config.js.
