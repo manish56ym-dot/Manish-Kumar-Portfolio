@@ -1,6 +1,8 @@
 # Manish Kumar — Data Science Portfolio
 
-This version contains both the frontend and a small Node.js backend for the private portfolio message box.
+**Live site:** https://manish56ym-dot.github.io/Manish-Kumar-Portfolio/
+
+This repository contains the frontend (HTML, CSS, JavaScript). The small Node.js backend for the private message box is kept in a separate private repository and is already deployed.
 
 ## Contact details already configured
 
@@ -22,7 +24,7 @@ Edit these values in `site-config.js`. When you add a phone number there, the ph
 
 ## Backend features
 
-The `backend/` folder contains an Express API with:
+The backend (separate private repository) is an Express API with:
 
 - `POST /api/messages` — accepts visitor messages
 - `GET /api/health` — health check
@@ -43,7 +45,7 @@ Messages are **not displayed publicly** on the website.
 ### 1. Start the backend
 
 ```bash
-cd backend
+cd manish-portfolio-backend   # private backend repository
 npm install
 cp .env.example .env
 ```
@@ -66,19 +68,19 @@ python -m http.server 5500
 
 Open `http://localhost:5500`.
 
-The default `site-config.js` already points to `http://localhost:3000` for local testing.
+`site-config.js` points to the deployed backend. For local testing, change `apiBaseUrl` to `http://localhost:3000`, and change it back before pushing.
 
 ## Enable email notifications
 
 The backend stores every valid message even when email notifications are disabled.
 
-To also receive each new message at `manish.56ym@gmail.com`, set the SMTP values in `backend/.env`.
+To also receive each new message at `manish.56ym@gmail.com`, set the SMTP values in the backend's `.env`.
 
 For Gmail, create a Google **App Password** and place it in `SMTP_PASS`. Do not put your normal Google password in the project, and never commit `.env` to GitHub.
 
 ## Deploy with GitHub Pages
 
-GitHub Pages can host the frontend but **cannot run the Node.js backend**. Deploy the `backend/` folder to a Node-compatible hosting service, then update this value in `site-config.js`:
+GitHub Pages can host the frontend but **cannot run the Node.js backend**. The backend runs on a separate Node host. If its address changes, update this value in `site-config.js`:
 
 ```js
 apiBaseUrl: 'https://YOUR-BACKEND-DOMAIN.com'

@@ -13,5 +13,5 @@ Key updates:
 - Private admin.html inbox with token-protected API access
 - Hidden Experience section remains ready for later
 
-Important: GitHub Pages hosts only the frontend. Deploy the backend folder separately,
-then put the backend HTTPS URL into site-config.js.
+Important: GitHub Pages hosts only the frontend. The backend is in a separate
+private repository; its HTTPS URL is set in site-config.js.
