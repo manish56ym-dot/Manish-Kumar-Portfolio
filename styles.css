@@ -20,6 +20,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+main { overflow-x: clip; }
 body {
   margin: 0;
   min-height: 100vh;
@@ -470,6 +471,16 @@ strong { color: #f8fbff; }
 .dash-bars { grid-column: 1 / -1; height: 62px; display: flex; align-items: end; gap: 8px; padding: 11px 13px; border: 1px solid rgba(255,255,255,.07); border-radius: 13px; }
 .dash-bars i { flex: 1; height: var(--v); border-radius: 4px 4px 2px 2px; background: linear-gradient(to top, rgba(122,162,255,.24), var(--accent-2)); }
 
+.age-chart { grid-column: 1 / -1; padding: 13px; border: 1px solid rgba(255,255,255,.07); border-radius: 13px; }
+.age-chart p { margin: 0 0 12px; color: #8ea1b4; font-size: .74rem; }
+.age-bars { display: flex; align-items: end; gap: 8px; height: 190px; }
+.age-col { flex: 1; min-width: 0; height: 100%; display: grid; grid-template-rows: auto 1fr auto; gap: 5px; text-align: center; }
+.age-col b { color: #bccbd7; font-size: .7rem; font-weight: 600; }
+.age-col i { align-self: end; height: var(--v); border-radius: 4px 4px 2px 2px; background: linear-gradient(to top, rgba(122,162,255,.24), var(--accent-2)); }
+.age-col.is-top b { color: var(--accent); }
+.age-col.is-top i { background: linear-gradient(to top, rgba(103,245,191,.24), var(--accent)); }
+.age-col small { color: #8ea1b4; font: 500 .62rem "DM Mono", monospace; white-space: nowrap; }
+
 .project-next { display: grid; grid-template-columns: 92px 1fr 210px; gap: 28px; align-items: center; padding: 28px; }
 .project-number { align-self: start; color: #53687f; font: 500 .66rem "DM Mono", monospace; }
 .next-visual { min-height: 150px; display: grid; place-items: center; align-content: center; gap: 8px; border: 1px dashed rgba(255,255,255,.15); border-radius: 18px; background: rgba(255,255,255,.016); }
@@ -606,7 +617,7 @@ strong { color: #f8fbff; }
   .project-next { grid-template-columns: 1fr; }
   .project-number, .next-visual { grid-column: auto; }
   .dash-grid { grid-template-columns: 1fr; }
-  .dash-chart, .dash-bars { grid-column: auto; }
+  .dash-chart, .dash-bars, .age-chart { grid-column: auto; }
   .experience-card { grid-template-columns: 1fr; padding: 22px; }
   .experience-rail { display: none; }
   .experience-side { grid-column: auto; }
